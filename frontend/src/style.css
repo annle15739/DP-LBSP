@@ -1,0 +1,171 @@
+/* ===== 全局样式与 B端设计 Token ===== */
+:root {
+  /* 品牌色与状态色 */
+  --primary-color: #0070F3; /* Vercel 经典科技蓝 */
+  --success-color: #007A5A;
+  --warning-color: #F5A623;
+  --danger-color: #E00;
+  --info-color: #0070F3;
+  
+  /* 灰度与背景体系 */
+  --bg-dark: #FFFFFF;     /* 全局纯白大背景 */
+  --bg-card: #FFFFFF;     /* 卡片同底色，靠边线区分 */
+  --bg-card-hover: #FAFAFA;
+  --border-color: #EAEAEA; /* 细腻的 1px 亮灰实边 */
+  
+  /* 文字层级：深炭黑超高对比度 */
+  --text-primary: #111111; 
+  --text-regular: #444444; 
+  --text-secondary: #888888; 
+  
+  /* 严格禁止阴影设计（极简主义） */
+  --shadow-card: none;
+  --shadow-hover: none;
+
+  /* ===== Element Plus 全局 Token 覆盖 ===== */
+  --el-color-primary: var(--primary-color);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-regular);
+  --el-text-color-secondary: var(--text-secondary);
+  --el-text-color-placeholder: #94A3B8;
+
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-page: var(--bg-dark);
+  --el-bg-color-overlay: var(--bg-card);
+  --el-fill-color-blank: var(--bg-card);
+  
+  --el-border-color: var(--border-color);
+  --el-border-color-light: #F5F5F5;
+  
+  --el-border-radius-base: 6px; /* 更锐利的切角 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-dark);
+  color: var(--text-regular);
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* ===== 核心组件重置 (卡片) ===== */
+.el-card {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease;
+}
+
+.el-card:hover {
+  border-color: #CCCCCC !important;
+  box-shadow: none !important;
+}
+
+.el-card__header {
+  border-bottom-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  padding: 16px 20px !important;
+}
+
+/* ===== 表单重置 (去掉强制深色) ===== */
+.el-input__wrapper,
+.el-textarea__wrapper {
+  background-color: #FAFAFA !important;
+  box-shadow: 0 0 0 1px transparent inset !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease;
+}
+.el-input__wrapper.is-focus {
+  background-color: #FFFFFF !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 1px var(--primary-color) inset !important;
+}
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--text-primary) !important;
+}
+
+/* ===== 表格重置 (亮色模式) ===== */
+.el-table {
+  --el-table-bg-color: #FFFFFF;
+  --el-table-header-bg-color: #F8FAFC;
+  --el-table-tr-bg-color: #FFFFFF;
+  --el-table-striped-bg-color: #F8FAFC;
+  --el-table-row-hover-bg-color: #F1F5F9;
+  --el-table-border-color: var(--border-color);
+  --el-table-text-color: var(--text-regular);
+  --el-table-header-text-color: var(--text-secondary);
+}
+.el-table th.el-table__cell {
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* ===== 布局结构 ===== */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-color: var(--bg-dark);
+}
+
+.page-container {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+}
+
+/* ===== 按钮风格化 ===== */
+.el-button {
+  font-weight: 500;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.btn-primary-flat {
+  background: var(--primary-color) !important;
+  border: 1px solid var(--primary-color) !important;
+  color: white !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease;
+}
+.btn-primary-flat:hover {
+  background: #005bb5 !important;
+  border-color: #005bb5 !important;
+  opacity: 1;
+  box-shadow: none !important;
+}
+
+/* ===== 深色图表与地图的备用还原 ===== */
+.map-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+/* 导航相关重置 */
+.el-menu {
+  background-color: transparent !important;
+  border-right: none !important;
+}

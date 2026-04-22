@@ -1,0 +1,23 @@
+# Web 框架
+flask==3.1.0
+flask-cors==5.0.1
+pydantic==2.10.6
+
+# 深度学习
+torch==2.6.0
+numpy==2.2.3
+
+# 差分隐私
+diffprivlib==0.6.5
+
+# 数据处理
+scipy==1.15.2
+scikit-learn==1.6.1
+pandas==2.2.3
+
+
+# 数据库
+flask-sqlalchemy==3.1.1
+
+# 工具
+python-dotenv==1.0.1
